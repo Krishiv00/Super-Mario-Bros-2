@@ -84,17 +84,18 @@ void Player::Reset() {
 #pragma region Properties
 
 void Player::Grow(World& world) {
-    if (m_Size == Small) {
-        m_Size = Big;
+    if (m_Size == Fiery) return;
 
+    if (m_Size == Small) {
         world.on_obtaining_supermushroom();
     } else if (m_Size == Big) {
-        m_Size = Fiery;
-
-        Renderer::SetPlayerTheme(2u);
-
         world.on_obtaining_fireflower();
+        Renderer::SetPlayerTheme(2u);
     }
+
+    ++m_Size;
+
+    m_Velocity.y = 0.f;
 }
 
 bool Player::Damage(World& world) {
