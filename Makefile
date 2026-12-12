@@ -11,7 +11,8 @@ DIST_ASSETS := Resources
 CXX := g++
 EXTRA_LDFLAGS :=
 
-MAKEFLAGS += -j
+JOBS := $(if $(NUMBER_OF_PROCESSORS),$(NUMBER_OF_PROCESSORS),4)
+MAKEFLAGS += -j$(JOBS)
 
 rwildcard = $(foreach d,$(wildcard $(1:=/*)),$(call rwildcard,$d,$2) $(filter $(subst *,%,$2),$d))
 CPP_FILES := $(call rwildcard,$(SRC_DIR),*.cpp)
@@ -92,5 +93,6 @@ $(OBJ_DIRS): | $(BUILD_DIR)
 clean:
 	@echo Cleaning $(BUILD_DIR)/
 	@if exist "$(BUILD_DIR)" rmdir /S /Q "$(BUILD_DIR)"
+	@if exist "resource.rc" del /Q resource.rc
 
 -include $(DEV_OBJ:.o=.d)
